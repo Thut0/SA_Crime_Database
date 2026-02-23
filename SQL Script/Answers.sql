@@ -35,11 +35,46 @@ GROUP BY CrimeType
 ;
 
 --6. Display all cases classified as High or Critical risk.
+
+SELECT *
+FROM criminal_database.dbo.south_africa_criminal_database
+WHERE RiskLevel = 'High' OR RiskLevel = 'Critical'
+;
+
 --7. Calculate the average Financial Score of all suspects.
+
+SELECT
+AVG(FinancialScore) AS avg_financial_score_of_all_suspects
+FROM criminal_database.dbo.south_africa_criminal_database
+;
+
 --8. Find the highest Estimated Fraud Amount recorded.
+
+SELECT MAX(EstimatedFraudAmount_ZAR) AS highest_estimated_fraud_amount_recorded
+FROM criminal_database.dbo.south_africa_criminal_database
+;
+
 --9. Retrieve the top 10 cases with the highest Estimated Fraud Amount.
+
+SELECT TOP 10 *
+FROM criminal_database.dbo.south_africa_criminal_database
+ORDER BY EstimatedFraudAmount_ZAR desc
+;
+
 --10. Display all cases where the suspect was arrested.
---11. Count how many suspects were arrested versus not arrested.
+
+SELECT *
+FROM criminal_database.dbo.south_africa_criminal_database
+WHERE Arrested = 1
+;
+
+--11. Count how many suspects were arrested versus not arrested.(NOT COMPLETE)
+
+SELECT COUNT(Arrested) as arrested_suspects
+FROM criminal_database.dbo.south_africa_criminal_database
+WHERE Arrested = '1'
+;
+
 --12. Count the number of cases associated with each bank.
 --13. Calculate the total Estimated Fraud Amount per province.
 --14. Retrieve all suspects older than 50 years.
